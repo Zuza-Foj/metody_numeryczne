@@ -1,20 +1,28 @@
-from zad2_url_G-S import tridia
+from zad2_url_GS import tridiag_matrix, r_vector, gauss_seidel
+import numpy as np
+import time
 
-'''
-append(i - 1, i, i + 1)
-dla i = 0: n, 0, 1
-dla i = 1: 0, 1, 2
-dla i = 2: 1, 2, 3
-dla i = 3: 2, 3, 4
-.
-.
-.
-dla i = n: n-1, n, n+1
+def licz_operacje_gs(n, liczba_iteracji):
+    return liczba_iteracji * n * n
 
-0 1
-0 1 2
-1 2 3 
-2 3 4
-3 4
+def licz_operacje_eliminacji(n):
+    return n ** 3 / 3 + n ** 2 / 2
 
-jak lista z indeksami jest pusta to dodajemy 1 na n-tym miejscu.'''
+n = 20
+A = tridiag_matrix(n)
+b = r_vector(n)
+
+start = time.perf_counter()
+x_gs, k, resid = gauss_seidel(A, b, tol=1e-10)
+czas_gs = time.perf_counter() - start
+
+start = time.perf_counter()
+x_exact = np.linalg.solve(A, b)
+czas_exact = time.perf_counter() - start
+
+print("Gauss-Seidel: czas =", czas_gs)
+print("Metoda dokładna: czas =", czas_exact)
+print("Operacje GS:", licz_operacje_gs(n, k))
+print("Operacje eliminacji:", licz_operacje_eliminacji(n))
+print("Różnica rozwiązań:", np.linalg.norm(x_gs - x_exact))
+
