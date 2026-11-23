@@ -12,6 +12,7 @@ x = x0.copy()
 eta = []
 for k in range(1, 101):
     x = B @ x
+    # print(k, x[:3], x[-2:], np.linalg.norm(x))
     eta.append(np.linalg.norm(x) / norma_x0)
 
 plt.semilogy(range(1, 101), eta)

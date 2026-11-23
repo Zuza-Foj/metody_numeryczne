@@ -6,7 +6,7 @@ def licz_operacje_gs(n, liczba_iteracji):
     return liczba_iteracji * n * n
 
 def licz_operacje_eliminacji(n):
-    return n ** 3 / 3 + n ** 2 / 2
+    return n ** 3 / 3 + n ** 2 / 2 # mnożenia + podstawienia w Gaussie
 
 n = 20
 A = tridiag_matrix(n)
