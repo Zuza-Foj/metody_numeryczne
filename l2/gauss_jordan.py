@@ -19,7 +19,7 @@ def gauss_jordan(mA, b):
     if mA[n - 1, n - 1] == 0:
         raise ValueError("Macierz jest osobliwa.")
     x = np.zeros(n)
-    for i in range(n - 1, -1, -1):
+    for i in range(n - 1, -1, -1): # przechodzimy od końca do początku
         suma = np.dot(mA[i, i + 1:], x[i + 1:])
         x[i] = (b[i] - suma) / mA[i, i]
     return x

@@ -36,6 +36,6 @@ print('biblioteka: A @ x =', mA @ x) # zgadza się z wektorem b
 Ax_w = mA @ x_w
 print('własna: A @ x_w =', mA @ x_w)
 print("Błąd residuum ||Ax - b|| (własna):", np.linalg.norm(Ax_w - b))
-print("Błąd residuum ||Ax - b|| (SciPy): ", np.linalg.norm(Ax - b))
+print("Błąd residuum ||Ax - b|| (biblioteka): ", np.linalg.norm(Ax - b))
 
 

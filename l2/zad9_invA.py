@@ -29,3 +29,30 @@ except np.linalg.LinAlgError as blad:
 '''Wyznacznik jest tak mały, że komputer
 intrepretuje go jako '0', czyli macierz jest osobliwa,
 nie da się jej odwrócić.'''
+
+def laplace_1(mA):
+    suma = 0
+    if np.size(mA, 1) == 1:
+        return mA[0, 0]
+    for i in range(np.size(mA, 1)):
+        if i == 0:
+            mA_2 = mA[1: , i + 1: ]
+        elif i == np.size(mA, 1) - 1:
+            mA_2 = mA[1: , : i]
+        else:
+            mA_2 = np.concatenate((mA[1: , 0 : i], mA[1: , i + 1: ]), axis=1)
+        #print(mA_2)
+        suma += mA[0, i] * (-1)**(i + 2) * laplace_1(mA_2)
+    return suma
+
+i = 0
+mB = np.array([[1, 2, 3], [3, 4, 5], [7, 9, 2]])
+print(laplace_1(mB))
+#print(np.concatenate((mB[1: , 0 : max(0, i - 1)], mB[1: , i + 1: ])))
+
+
+print('macierz z zadania:', laplace_1(mA))
+
+#print(laplace_1(mB))
+
+
