@@ -64,10 +64,10 @@ A = np.zeros((n, n), dtype=complex)
 A[0, :] = [-c / wspolczynniki[0] for c in wspolczynniki[1:]]
 A[1:, :-1] = np.eye(n - 1)
 pierwiastki_scipy = linalg.eigvals(A)
-pierwiastki_np = np.roots(wspolczynniki) #np.roots z wykładu
+pierwiastki_np = np.roots(wspolczynniki) #np.roots z wykładu, ale zdecydowałam, że dam scipy
 print("\nPorównanie z SciPy (wartości własne macierzy towarzyszącej):")
 for r in pierwiastki_scipy:
-    print(f"  {r:.10f}")
+    print(f" {r:.10f}")
 
-'''KOMENTARZ'''
+
 

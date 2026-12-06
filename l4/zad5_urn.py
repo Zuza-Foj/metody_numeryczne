@@ -39,5 +39,5 @@ for i, (a, b) in enumerate(przedzialy, start=1):
     print(f"{i:<3} | ({a:.3f}, {b:.3f})    | {x_sol:<14.10f} |"
           f" {y_sol:<14.10f} | {x_scipy:.10f}")
 
-    '''KOMENTARZ'''
+
 

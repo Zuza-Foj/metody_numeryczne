@@ -3,9 +3,9 @@ import numpy as np
 from scipy import optimize
 
 '''tg(pi - x) = x ---> -tg(x) = x, czyli tg(x) = -x,
-no na pewno rozwiązaniem będzie x = 0 + k*pi, gdzie k jest liczbą całkowitą,
-ale to pierwiastki trywialne. Szukamy pierwszego dodatniego nietrywialnego 
-pierwiastka w przedziale [pi/2, pi]'''
+Rozwiązaniem trywialnym jest x = 0. Dla 0 < x < pi/2 mamy tg(x) > 0 > -x,
+więc nie ma tam pierwiastków. Pierwszy dodatni nietrywialny pierwiastek
+leży więc w przedziale (pi/2, pi), gdzie tg(x) < 0.'''
 
 class Licznik:
     def __init__(self, func, koszt_wywolania):

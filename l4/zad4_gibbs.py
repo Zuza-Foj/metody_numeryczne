@@ -29,5 +29,10 @@ if __name__ == '__main__':
     print(f"Newton:   T = {x_new:.8f}, f = {fx_new: .2e}, iteracje = {it_new}")
     print(f"Brent:    T = {x_bre:.8f}, f = {fx_bre: .2e}, iteracje = {it_bre}")
 
+    print("scipy bisect:", optimize.bisect(f, a, b, xtol=1e-10))
+    print("scipy brentq:", optimize.brentq(f, a, b, xtol=1e-10))
+    print("scipy sieczne:", optimize.newton(f, a, x1=b, tol=1e-10))
+    print("scipy Newton:", optimize.newton(f, a, fprime=fprim, tol=1e-10))
+
 
 
