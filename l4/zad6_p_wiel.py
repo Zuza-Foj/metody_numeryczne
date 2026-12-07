@@ -59,14 +59,9 @@ for i, r in enumerate(pierwiastki_wlasne, start=1):
     im = 0.0 if abs(r.imag) < 1e-12 else r.imag
     print(f"x_{i} = {complex(re, im)}")
 
-n = len(wspolczynniki) - 1
-A = np.zeros((n, n), dtype=complex)
-A[0, :] = [-c / wspolczynniki[0] for c in wspolczynniki[1:]]
-A[1:, :-1] = np.eye(n - 1)
-pierwiastki_scipy = linalg.eigvals(A)
-pierwiastki_np = np.roots(wspolczynniki) #np.roots z wykładu, ale zdecydowałam, że dam scipy
-print("\nPorównanie z SciPy (wartości własne macierzy towarzyszącej):")
-for r in pierwiastki_scipy:
+pierwiastki_np = np.roots(wspolczynniki) #np.roots z wykładu
+print("\nPorównanie z NumPy (wartości własne macierzy towarzyszącej):")
+for r in pierwiastki_np:
     print(f" {r:.10f}")
 
 

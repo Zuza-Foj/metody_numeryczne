@@ -27,8 +27,8 @@ def uklad_F(wektor):
     return [np.tan(x) - y - 1.0, np.cos(x) - 3.0 * np.sin(y)]
 
 print(f"{'Nr':<3} | {'Przedział x':<17} | {'x (własne)':<14} | {'y = tg(x)-1':<14} |"
-      f" {'x (SciPy fsolve)'}")
-print("-" * 76)
+      f" {'x (SciPy fsolve)': <14} | {'y (SciPy fsolve)'}")
+print("-" * 88)
 
 for i, (a, b) in enumerate(przedzialy, start=1):
     x_sol, _, _, _ = bisection(f5, a, b, tol=1e-12)
@@ -37,7 +37,7 @@ for i, (a, b) in enumerate(przedzialy, start=1):
     x_scipy, y_scipy = optimize.fsolve(uklad_F, x0=[x_sol, y_sol])
 
     print(f"{i:<3} | ({a:.3f}, {b:.3f})    | {x_sol:<14.10f} |"
-          f" {y_sol:<14.10f} | {x_scipy:.10f}")
+          f" {y_sol:<14.10f} | {x_scipy:14.10f} | {y_scipy:.10f}")
 
 
 
